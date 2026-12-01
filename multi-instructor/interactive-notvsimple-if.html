@@ -32,16 +32,8 @@ isReact: false,
 htmlPresentation: false,
 lang: "en-US",
 });
-</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script><script>sagecell.makeSagecell({
-  "inputLocation": ".sage-interact",
-  "autoeval": true,
-  "hide": [
-    "editor",
-    "evalButton",
-    "permalink"
-  ]
-});
-</script><link rel="stylesheet" type="text/css" href="https://sagecell.sagemath.org/static/sagecell_embed.css">
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/style.css">
+<script onload="onLoad()" type="module" src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/doenet-standalone.js"></script><script>function onLoad() {window.renderDoenetViewerToContainer(document.querySelector(".doenetml-applet"))}</script>
 </head>
 <body class="ptx-content ignore-math" id="acmulti">
 <div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\vv}{\overrightarrow}
@@ -91,26 +83,46 @@ lang: "en-US",
 \definecolor{fillinmathshade}{gray}{0.9}
 \newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
 \)</span></div>
-<div style="aspect-ratio: 1.1;"><pre class="ptx-sagecell sage-interact"><script type="text/x-sage">var('x,y')
-@interact
-def notvsimple(a=slider(0,4,0.1,default=0.5,label="k=")):
-  plot8=polygon([(0,0),(2,1),(4,3),(2,2)],color="lightblue",edgecolor="black",gridlines=True,xmin=0,xmax=4,ymin=0,ymax=3,zorder=2,ticks=[[0,1,2,3,4],[0,1,2,3]])
-  #plot8+=text("$D$",(2,1.5),color="black",fontsize=20,axes_labels=["$x$","$y$"],zorder=6)
-  plot8+=plot(x,(x,0,2),color="green",thickness=2)
-  plot8+=plot(x-1,(x,2,4),color="red",thickness=2)
-  plot8+=plot(1/2*x,(x,0,2),color="blue",thickness=2)
-  plot8+=plot(1/2*x+1,(x,2,4),color="purple",thickness=2)
-  if(sign(2-a)==1):
-    plot8+=line([(a,a/2),(a,a)],color="gray",linestyle="--",thickness=2)
-    plot8+=text("$x=k$",(a+0.4,a+0.1),color="black",fontsize=15)
-    plot8+=point((a,a),color="green",size=30,zorder=3)+text("$(k,k)$",(a-0.3,a+0.1),color="green",fontsize=15)
-    plot8+=point((a,a/2),color="blue",size=30,zorder=3)+text("$(k+1,k)$",(a+0.3,a/2-0.1),color="blue",fontsize=15)
-  else:
-    plot8+=line([(a,a/2+1),(a,a-1)],color="gray",linestyle="--",thickness=2)
-    plot8+=text("$x=k$",(a-0.3,a/1.3-0.1),color="black",fontsize=15)
-    plot8+=point((a,a/2+1),color="purple",size=30,zorder=3)+text("$(k,\\frac{k}{2}+1)$",(a-0.3,a/2+1.1),color="purple",fontsize=15)
-    plot8+=point((a,a-1),color="red",size=30,zorder=3)+text("$(k,k-1)$",(a+0.3,a-1.1),color="red",fontsize=15)
-  show(plot8)
-</script></pre></div>
+<div style="aspect-ratio: ;"><div class="doenetml-applet" data-doenet-add-virtual-keyboard="false" data-doenet-send-resize-events="true">
+<div class="doenetml-loading" style="text-align:center">
+<p><img src="https://www.doenet.org/Doenet_Logo_Frontpage.png"></p>
+<p>Waiting on the page to load...</p>
+</div>
+<script type="text/doenetml">
+              <setup>
+  
+<piecewiseFunction name="upper" symbolic="false">
+    <function name="upper1" domain="[0,2]" styleNumber="3" lineWidth="3">x</function>
+    <function name="upper2" domain="(2,4]" styleNumber="4" lineWidth="3">x/2+1</function>
+  </piecewiseFunction>
+  <piecewiseFunction name="lower" symbolic="false">
+    <function name="lower1" domain="[0,2]" styleNumber="1" lineWidth="3">x/2</function>
+    <function name="lower2" domain="(2,4]" styleNumber="2" lineWidth="3">x-1</function>
+  </piecewiseFunction>
+
+  <boolean name="secondhalf">$k > 2</boolean>
+
+  <styleDefinition styleNumber="1" textColor="#1f5dff" textColorDarkMode="#648FFF" />
+
+</setup>
+
+<slider name="k" from="0" to="4" step=".01" initialValue="1"><label><m>k</m></label></slider>
+<graph xMin="-.4" xMax="4.6" yMin="-.3" yMax="3.5" showNavigation="false" identicalAxisScales>
+  <shortDescription>region bounded by 4 different functions and a movable line segment showing the endpoints affected by the boundary functions</shortDescription>
+  <polygon vertices="(0,0) (2,2) (4,3) (2,1)" filled fillOpacity=".3" styleNumber="6" fixed></polygon>
+  $upper1
+  $upper2
+  $lower1
+  $lower2
+  <point name="upperP" styleNumber="5" markerSize="2" showCoordsWhenDragging="false">($k,$$upper($k))</point>
+  <point name="lowerP" styleNumber="5" markerSize="2" showCoordsWhenDragging="false">($k,$$lower($k))</point>
+  <lineSegment endpoints="$upperP $lowerP" styleNumber="5" lineWidth="2" lineStyle="dashed" showCoordsWhenDragging="false"></lineSegment>
+  <label anchor="($upperP.x-.2,$upperP.y+.2)" hide="$secondhalf" styleNumber="$upper1.styleNumber" maskLabel><m>(k,k)</m></label>
+  <label anchor="($upperP.x-.2,$upperP.y+.2)" hide="!$secondhalf" styleNumber="$upper2.styleNumber" maskLabel><m>(k,\frac{k}{2}+1)</m></label>
+  <label anchor="($lowerP.x+.2,$lowerP.y-.2)" hide="$secondhalf" styleNumber="1" maskLabel><m>(k,\frac{k}{2})</m></label>
+  <label anchor="($lowerP.x+.25,$lowerP.y-.2)" hide="!$secondhalf" styleNumber="$lower2.styleNumber" maskLabel><m>(k,k-1)</m></label>
+</graph>
+            </script>
+</div></div>
 </body>
 </html>
