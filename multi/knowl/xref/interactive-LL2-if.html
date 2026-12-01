@@ -32,16 +32,8 @@ isReact: false,
 htmlPresentation: false,
 lang: "en-US",
 });
-</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script><script>sagecell.makeSagecell({
-  "inputLocation": ".sage-interact",
-  "autoeval": true,
-  "hide": [
-    "editor",
-    "evalButton",
-    "permalink"
-  ]
-});
-</script><link rel="stylesheet" type="text/css" href="https://sagecell.sagemath.org/static/sagecell_embed.css">
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/style.css">
+<script onload="onLoad()" type="module" src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/doenet-standalone.js"></script><script>function onLoad() {window.renderDoenetViewerToContainer(document.querySelector(".doenetml-applet"))}</script>
 </head>
 <body class="ptx-content ignore-math" id="acmulti">
 <div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\vv}{\overrightarrow}
@@ -91,23 +83,39 @@ lang: "en-US",
 \definecolor{fillinmathshade}{gray}{0.9}
 \newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
 \)</span></div>
-<div style="aspect-ratio: 1;"><pre class="ptx-sagecell sage-interact"><script type="text/x-sage">@interact
-def LL2D(zoom=slider(0,8,1,default=0,label="Zoom")):
-    var('x')
-    val=1
-    s=0.7
-    f(x)=x*cos(pi*x)
-    df(x)=diff(f,x)
-    fv=f(val)
-    dfv=df(val)
-    if(zoom==0):
-      xtop=4;xbottom=-4;
-    else:
-      xbottom=val-2^(-zoom+1);xtop=val+2^(-zoom+1);
-    plot1=plot(f(x),(x,xbottom,xtop),color="black",gridlines=True,thickness=2)
-    plot1+=point((val,fv),color="black",size=40)
-    plot1+=line([(xbottom,fv-dfv*(1-xbottom)),(xtop,fv+(xtop-1)*dfv)],color="red",thickness=2)
-    show(plot1)
-</script></pre></div>
+<div style="aspect-ratio: 1;"><div class="doenetml-applet" data-doenet-add-virtual-keyboard="false" data-doenet-send-resize-events="true">
+<div class="doenetml-loading" style="text-align:center">
+<p><img src="https://www.doenet.org/Doenet_Logo_Frontpage.png"></p>
+<p>Waiting on the page to load...</p>
+</div>
+<script type="text/doenetml">
+          <setup>
+
+  <function name="f" variable="x">x*cos(pi*x)</function>
+  <derivative name="df" variable="x" symbolic="false">$f</derivative>
+  <math name="a">0.7</math>
+</setup>
+
+
+<slider name="zv" from="0" to="6" step="0.1" initialValue="0" width="400px" showTicks="false" showValue="false"><label>Zoom Level</label></slider>
+
+<setup>
+  <math name="dfa">$$df($a)</math>
+  <math name="fa">$$f($a)</math>
+  <math name="lbd" simplify>$a-2^(-$zv+1)</math>
+  <math name="ubd" simplify>$a+2^(-$zv+1)</math>
+  <math name="ylbd" simplify>$fa-2^(-$zv)*$dfa</math>
+  <math name="yubd" simplify>$fa+2^(-$zv)*$dfa</math>
+  <point styleNumber="2" name="PT"> ($a,$fa)</point>
+  <pointList name="pts"> ($a-(1/2), $dfa*(-1/2)+$fa) ($a+(1/2), $dfa*(1/2)+$fa)</pointList>
+</setup>
+
+<graph xMin="$lbd" xMax="$ubd" yMin="$ylbd" yMax="$yubd" grid >
+  $f
+  $PT
+  <line through="$pts" styleNumber="2"></line>
+</graph>
+        </script>
+</div></div>
 </body>
 </html>
