@@ -32,16 +32,8 @@ isReact: false,
 htmlPresentation: false,
 lang: "en-US",
 });
-</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script><script>sagecell.makeSagecell({
-  "inputLocation": ".sage-interact",
-  "autoeval": true,
-  "hide": [
-    "editor",
-    "evalButton",
-    "permalink"
-  ]
-});
-</script><link rel="stylesheet" type="text/css" href="https://sagecell.sagemath.org/static/sagecell_embed.css">
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/style.css">
+<script onload="onLoad()" type="module" src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/doenet-standalone.js"></script><script>function onLoad() {window.renderDoenetViewerToContainer(document.querySelector(".doenetml-applet"))}</script>
 </head>
 <body class="ptx-content ignore-math" id="acmulti">
 <div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\vv}{\overrightarrow}
@@ -91,18 +83,28 @@ lang: "en-US",
 \definecolor{fillinmathshade}{gray}{0.9}
 \newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
 \)</span></div>
-<div style="aspect-ratio: 1.15;"><pre class="ptx-sagecell sage-interact"><script type="text/x-sage">                var('s,t,x,y,z')
-@interact
-def projdblint2D2(a=slider(0,3,0.1,default=1,label="Slice at y=")):
-    g(y)=8/3*y^2-8/(81)*y^5;
-    plot1=parametric_plot((s,g(s)),(s,0,3),color="red",thickness=2,gridlines=True,axes_labels=["$y$","Area"])
-    plot1+=point((a,g(a)),color="blue",size=40,zorder=5)
-    plot1+=line([(a,g(a)),(a,0)],color="blue",thickness=2)
-    xg=[3*i/100 for i in range(101)];
-    plotpoints=[(xgv,g(xgv)) for xgv in xg]
-    plotpoints.append((3,0));plotpoints.append((0,0));
-    plot1+=polygon(plotpoints,color="orange",zorder=-5)
-    show(plot1,aspect_ratio=3/10)
-</script></pre></div>
+<div style="aspect-ratio: ;"><div class="doenetml-applet" data-doenet-add-virtual-keyboard="false" data-doenet-send-resize-events="true">
+<div class="doenetml-loading" style="text-align:center">
+<p><img src="https://www.doenet.org/Doenet_Logo_Frontpage.png"></p>
+<p>Waiting on the page to load...</p>
+</div>
+<script type="text/doenetml">
+                <setup>
+  <function name="g" styleNumber="2" lineWidth="3" domain="[0,3]">8/3*x^2-8/(81)*x^5</function>
+</setup>
+
+<slider name="k" from="0" to="3" step=".01" initialValue="1"><label>slice at <m>y</m></label></slider>
+
+<graph xMin="-.1" xMax="3.2" yMin="-.5" yMax="8" aspectRatio="3/2.5" yLabelAlignment="right" fixAxes grid>
+  <shortDescription>graph of a function and the slice of area at different values of y</shortDescription>
+  <xLabel><m>y</m></xLabel>
+  <yLabel>Cross Sectional Area</yLabel>
+  $g
+  <regionBetweenCurveXAxis function="$g" boundaryValues="0 3" styleNumber="3" fillOpacity="0.6"></regionBetweenCurveXAxis>
+  <point name="gofk" styleNumber="1" markerSize="3" showCoordsWhenDragging="false">($k,$$g($k))</point>
+  <lineSegment endpoints="($k,0) $gofk" styleNumber="1" lineWidth="3" showCoordsWhenDragging="false"></lineSegment>
+</graph>
+              </script>
+</div></div>
 </body>
 </html>
