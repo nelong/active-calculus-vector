@@ -32,16 +32,8 @@ isReact: false,
 htmlPresentation: false,
 lang: "en-US",
 });
-</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script><script>sagecell.makeSagecell({
-  "inputLocation": ".sage-interact",
-  "autoeval": true,
-  "hide": [
-    "editor",
-    "evalButton",
-    "permalink"
-  ]
-});
-</script><link rel="stylesheet" type="text/css" href="https://sagecell.sagemath.org/static/sagecell_embed.css">
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/style.css">
+<script onload="onLoad()" type="module" src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/doenet-standalone.js"></script><script>function onLoad() {window.renderDoenetViewerToContainer(document.querySelector(".doenetml-applet"))}</script>
 </head>
 <body class="ptx-content ignore-math" id="acmulti">
 <div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\vv}{\overrightarrow}
@@ -91,31 +83,62 @@ lang: "en-US",
 \definecolor{fillinmathshade}{gray}{0.9}
 \newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
 \)</span></div>
-<div style="aspect-ratio: 1.2;"><pre class="ptx-sagecell sage-interact"><script type="text/x-sage">var('x,y,t')
-@interact
-def ellipseinteract(nval=slider(0,32,1,default=4,display_value=False,label="Angle")):
-  a=3
-  c=2
-  d=4
-  b=sqrt(a^2-c^2)
-  os=0.25
-  tval=nval/16*pi
-  plot1=point((c,0),color="green",size=20,axes=True,axes_labels=["$x$","$y$"],ticks=[[],[]])
-  plot1+=point((-c,0),color="green",size=20)
-  plot1+=line([(c,0),(a*cos(tval),b*sin(tval))],color="red")
-  plot1+=line([(-c,0),(a*cos(tval),b*sin(tval))],color="blue")
-  plot1+=point((a*cos(tval),b*sin(tval)),color="purple",size=20)
-  rv=sqrt((a*cos(tval)-c)^2+(b*sin(tval))^2)
-  bv=sqrt((a*cos(tval)+c)^2+(b*sin(tval))^2)
-  fr=str(simplify(nval/32))
-  txt="\u03B8 \u003D"+fr+" \u03C0"
-  #txt="\\(\\theta=\\frac{"+str(nval)+"}{32} \\pi\\)"
-  #plot1+=text(txt,(1.25*a*cos(tval),1.25*b*sin(tval)),color="purple",fontsize=15)
-  plot1+=text(txt,(3.5,3),color="purple",fontsize=15)
-  plot1+=parametric_plot((a*cos(t),b*sin(t)),(t,0,2*pi),color="black")
-  plot1+=line([(os,d),(os+rv,d)],color="red")+line([(os+rv,d),(os+rv+bv,d)],color="blue")
-  plot1+=line([(os,d+os),(os+2*a,d+os)],color="green")
-  show(plot1,aspect_ratio=1)
-</script></pre></div>
+<div style="aspect-ratio: ;"><div class="doenetml-applet" data-doenet-add-virtual-keyboard="false" data-doenet-send-resize-events="true">
+<div class="doenetml-loading" style="text-align:center">
+<p><img src="https://www.doenet.org/Doenet_Logo_Frontpage.png"></p>
+<p>Waiting on the page to load...</p>
+</div>
+<script type="text/doenetml">
+        <setup>
+  <styleDefinition styleNumber="3" lineColor="green" textColor="green" markerColor="green" fillColor="green" />
+  
+  <number name="a">3</number>
+  <number name="c">2</number>
+  <number name="d">4</number>
+  <number name="b">sqrt($a^2-$c^2)</number>
+  <number name="os">0.25</number>
+  <number name="tval">$nval/16*pi</number>
+
+  <boolean name="onepi">$nval = 16</boolean>
+
+  <math name="frac" simplify hide="$onepi">$nval/16</math>
+
+  <function name="r" variable="t" styleNumber="5" lineWidth="3" symbolic="false">($a*cos(t),$b*sin(t))</function>
+
+  <point name="seg1left">(-$c/2,2.7)</point>
+  <point name="seg1right">(-$c/2+$segment1.length,2.7)</point>
+  <point name="seg2right">(-$c/2+$segment1.length+$segment2.length,2.7)</point>
+
+
+</setup>
+
+<slider name="nval" from="0" to="32" step="1" initialValue="5" showValue="false" showTicks="false">
+  <label>Angle <m>=</m><conditionalContent condition="!$onepi">$frac</conditionalContent><conditionalContent condition="$nval !=0"><m>\pi</m></conditionalContent>
+    </label></slider>
+
+
+<graph size="large" xMin="-3.5" xMax="5.5" yMin="-2.5" yMax="3.5"  displayXAxisTicks="false" displayYAxisTicks="false" yLabelAlignment="right" identicalAxisScales fixAxes>
+  <shortDescription>a curve and a changing number of line segments approximating the curve, along with the total length of the segments</shortDescription>
+  <xLabel><m>x</m></xLabel>
+  <yLabel><m>y</m></yLabel>
+
+  <curve variable="t" parMin="0" parMax="2pi" styleNumber="5" lineWidth="3" fixed>$r</curve>
+  
+  
+  <point name="P" styleNumber="5" showCoordsWhenDragging="false">$$r($tval)</point>
+
+  <point name="focus1" styleNumber="3" fixed>(-$c,0)</point>
+  <point name="focus2" styleNumber="3" fixed>($c,0)</point>
+
+  <lineSegment name="segment1" styleNumber="1" endpoints="$focus1 $P" draggable="false"/>
+  <lineSegment name="segment2" styleNumber="2" lineWidth="4" endpoints="$focus2 $P" draggable="false"/>
+
+  <lineSegment name="segment1a" styleNumber="1" endpoints="$seg1left $seg1right" draggable="false"/>
+  <lineSegment name="segment2a" styleNumber="2" lineWidth="4" endpoints="$seg1right $seg2right" draggable="false"/>
+  <lineSegment name="segmenttotal" styleNumber="3" endpoints="($seg1left.x,2.9) ($seg2right.x,2.9)" draggable="false"/>
+  
+</graph>
+      </script>
+</div></div>
 </body>
 </html>

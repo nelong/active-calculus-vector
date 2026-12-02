@@ -32,16 +32,8 @@ isReact: false,
 htmlPresentation: false,
 lang: "en-US",
 });
-</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script><script>sagecell.makeSagecell({
-  "inputLocation": ".sage-interact",
-  "autoeval": true,
-  "hide": [
-    "editor",
-    "evalButton",
-    "permalink"
-  ]
-});
-</script><link rel="stylesheet" type="text/css" href="https://sagecell.sagemath.org/static/sagecell_embed.css">
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/style.css">
+<script onload="onLoad()" type="module" src="https://cdn.jsdelivr.net/npm/@doenet/standalone@latest/doenet-standalone.js"></script><script>function onLoad() {window.renderDoenetViewerToContainer(document.querySelector(".doenetml-applet"))}</script>
 </head>
 <body class="ptx-content ignore-math" id="acmulti">
 <div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\vv}{\overrightarrow}
@@ -91,19 +83,53 @@ lang: "en-US",
 \definecolor{fillinmathshade}{gray}{0.9}
 \newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
 \)</span></div>
-<div style="aspect-ratio: 1;"><pre class="ptx-sagecell sage-interact"><script type="text/x-sage">@interact
-def parabolabase(tval=slider(-4,4,0.1,default=1.6,display_value=False,label="Move Point on Parabola")):
-  var('t')
-  c=1
-  plot4=point((c,0),color="green",size=20,axes=True,axes_labels=["$x$","$y$"],ticks=[[],[]])
-  plot4+=line([(tval^2/4,tval),(-c,tval)],color="red")
-  plot4+=line([(tval^2/4,tval),(c,0)],color="blue")
-  plot4+=point((tval^2/4,tval),color="purple",size=20)
-  plot4+=parametric_plot((t^2/4,t),(t,-4,4),color="black")
-  plot4+=line([(-1,-8),(-1,8)],color="gray",linestyle="--")
-  plot4+=line([(-c,3.9),(tval^2/4,3.9)],color="red")
-  plot4+=line([(-c,3.8),(tval^2/4,3.8)],color="blue")
-  show(plot4,aspect_ratio=1,xmin=-4,xmax=4,ymin=-4,ymax=4)
-</script></pre></div>
+<div style="aspect-ratio: ;"><div class="doenetml-applet" data-doenet-add-virtual-keyboard="false" data-doenet-send-resize-events="true">
+<div class="doenetml-loading" style="text-align:center">
+<p><img src="https://www.doenet.org/Doenet_Logo_Frontpage.png"></p>
+<p>Waiting on the page to load...</p>
+</div>
+<script type="text/doenetml">
+        <setup>
+  <styleDefinition styleNumber="3" lineColor="green" textColor="green" markerColor="green" fillColor="green" />
+  
+  <number name="c">1</number>
+
+  <function name="r" variable="t" styleNumber="5" lineWidth="3" symbolic="false">(t^2/4,t)</function>
+
+  <point name="seg1left">(-1,3.3)</point>
+  <point name="seg1right">(-1+$segment1.length,3.3)</point>
+  <point name="seg2right">(-1+$segment2.length,3.5)</point>
+  <point name="seg2left">(-1,3.5)</point>
+
+</setup>
+
+<slider name="tval" from="-4" to="4" step="0.05" initialValue="1.6" showValue="false" showTicks="false">
+  <label>Move point on the parabola
+    </label></slider>
+
+
+<graph xMin="-4" xMax="4" yMin="-4" yMax="4" displayXAxisTicks="false" displayYAxisTicks="false" yLabelAlignment="right" fixAxes>
+  <shortDescription>a curve and a changing number of line segments approximating the curve, along with the total length of the segments</shortDescription>
+  <xLabel><m>x</m></xLabel>
+  <yLabel><m>y</m></yLabel>
+
+  <curve variable="t" parMin="-10" parMax="10" styleNumber="5" lineWidth="3" fixed>$r</curve>
+  
+  
+  <point name="P" styleNumber="5" showCoordsWhenDragging="false">$$r($tval)</point>
+
+  <point name="focus" styleNumber="3" fixed>($c,0)</point>
+
+  <lineSegment name="segment1" styleNumber="1" endpoints="$focus $P" draggable="false"/>
+  <lineSegment name="segment2" styleNumber="2" lineWidth="4" endpoints="(-1,$P.y) $P" draggable="false"/>
+
+  <line styleNumber="6" lineStyle="dashed" fixed through="(-1,8) (-1,-8)"/>
+
+  <lineSegment name="segment1a" styleNumber="1" endpoints="$seg1left $seg1right" draggable="false"/>
+  <lineSegment name="segment2a" styleNumber="2" lineWidth="4" endpoints="$seg2left $seg2right" draggable="false"/>
+  
+</graph>
+      </script>
+</div></div>
 </body>
 </html>
