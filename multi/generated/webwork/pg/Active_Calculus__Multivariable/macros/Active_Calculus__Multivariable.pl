@@ -7,6 +7,7 @@
 TEXT(
     MODES(
         HTML => '<div style="display:none;">' . general_math_ev3(<<'EOF') . '</div>',
+\newcommand{\vv}{\overrightarrow}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\va}{\vec{a}}
 \newcommand{\vb}{\vec{b}}
@@ -50,6 +51,7 @@ TEXT(
 \newcommand{\amp}{&}
 EOF
         TeX => '\ifdefined\ptxmacros\else ' . <<'EOF'
+\newcommand{\vv}{\overrightarrow}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\va}{\vec{a}}
 \newcommand{\vb}{\vec{b}}
