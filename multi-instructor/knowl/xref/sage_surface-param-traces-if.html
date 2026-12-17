@@ -93,9 +93,8 @@ lang: "en-US",
 \)</span></div>
 <div style="aspect-ratio: 0.909090909090909;"><pre class="ptx-sagecell sage-interact"><script type="text/x-sage">var('t,s,u,v,z,y,z')
 f=-x^2/2-3*y^3/3
-@interact
-def _(a=slider(-1,1,.5,0,label="s value",display_value=False),b=slider(-1,1,.5,.5,label="t value",display_value=False)):
-  plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3)+sphere((a,b,f(x=a,y=b)),size=.05,color="black")
+def maketanplane(a,b):
+  plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.4,color="lightblue")+sphere((a,b,f(x=a,y=b)),size=.05,color="black")
   for i in range(0,5):
     plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="#D81B60")
     plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="#FFC107")
@@ -109,9 +108,15 @@ def _(a=slider(-1,1,.5,0,label="s value",display_value=False),b=slider(-1,1,.5,.
   vectt=arrow3d(pos,vt,color="#D81B60")
   vects=arrow3d(pos,vs,color="#FFC107")
   plot1+=vectt+vects
-  plot1+=parametric_plot3d((a+t/2,b+s/2,f_val+t/2*fx+s/2*fy),(t,0,1),(s,0,1),color="orange",opacity=.6)
+  plot1+=parametric_plot3d((a+t/2,b+s/2,f_val+t/2*fx+s/2*fy),(t,0,1),(s,0,1),color="orange",opacity=.6,plot_points=2,mesh=True)
   plot1+=arrow3d(pos,cr,color="#004D40")
-  show(plot1)
+  return plot1
+frames1=[]
+for i in range(-2,2):
+  for j in range(-2,2):
+    frames1.append(maketanplane(i/2,j/2))
+plot123=animate(frames1).interactive(delay=50,auto_play=False)
+plot123
 </script></pre></div>
 </body>
 </html>
