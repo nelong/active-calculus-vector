@@ -2,7 +2,7 @@ from sage.plot.plot3d.plot3d import axes
 var('x,y,z,t,s')
 scale=2; a=3/4;b=1/2 ;x0=1;y0=1;
 f(x,y)=2*exp(-(x-1/2)^2/2-y^2/4)
-plot3=axes(scale,1,color="black",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+plot3=axes(scale,1,color="black",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
 param(s,t)=(s,t,f(s,t))
 #set up grid      n is number of steps in s    m is number of steps in t  
 #a1 is min s    a2 is max s   b1 is min t    b2 is max t
@@ -34,6 +34,6 @@ plot3+=arrow((0,0,(f(x0,y0)+f(x0+a,y0+b))/2),(0,0,f(x0+a,y0+b)),color="red",widt
 plot3+=arrow((0,0,(f(x0,y0)+f(x0+a,y0+b))/2),(0,0,f(x0,y0)),color="red",width=1.5)
 plot3+=text3d("(x\u2080,y\u2080,f(x\u2080,y\u2080))",(x0+1,y0+0.25,f(x0,y0)),color="red",fontsize=20)
 plot3+=line([(x0,y0,f(x0,y0)),(x0,y0,0)],color="black",thickness=1,linestyle="--")
-plot3+=line([(x0+a,y0+b,f(x0+a,y0+b)),(x0+a,y0+b,0)],color="black",thickness=1,linestyle='--')
+plot3+=line([(x0+a,y0+b,f(x0+a,y0+b)),(x0+a,y0+b,0)],color="black",thickness=1,linestyle='--',viewpoint=[[-0.0538,-0.5584,-0.8278],170.88],camera_position=[0.0587,7.6574,1.8523])
 #plot3+=text3d("(x\u2080+a,y\u2080+b,f(x\u2080+a,y\u2080+b))",(x0+0.85+a,y0+0.85+b,f(x0+a,y0+b)),color="red",fontsize=20)
-show(plot3,viewpoint=[[0.0419,-0.6647,-0.746],185.38],camera_position=[0.0587,7.6574,1.8523])
+plot3
